@@ -97,8 +97,6 @@
     <!-- Know your baseline -->
     <section id="baseline" aria-labelledby="baseline-title">
       <div class="section container bl-main">
-        <!-- CSS-only disclosure: this checkbox opens the expense breakdown below -->
-        <input class="sr-only" type="checkbox" id="bl-open" aria-controls="bl-breakdown">
         <div class="bl-top">
           <div class="bl-copy">
             <p class="eyebrow">Know your baseline</p>
@@ -119,7 +117,8 @@
               <span class="bl-gap-text">29% more than monthly bills alone.</span>
             </div>
             <div class="bl-card-foot">
-              <label class="bl-toggle" for="bl-open">View expense breakdown<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+              <!-- CSS-only disclosure: the checkbox sits inside its label, so focusing it never scrolls the page -->
+              <label class="bl-toggle"><input class="sr-only" type="checkbox" id="bl-open" aria-controls="bl-breakdown">View expense breakdown<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
               <span class="bl-note">Illustrative figures in AUD.</span>
             </div>
           </div>
