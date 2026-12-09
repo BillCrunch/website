@@ -95,72 +95,82 @@
     </section>
 
     <!-- Know your baseline -->
-    <section class="section container" id="baseline" aria-labelledby="baseline-title">
-      <div class="bl-head">
-        <div>
-          <p class="eyebrow">Know your baseline</p>
-          <h2 class="section-title" id="baseline-title">What your month costs <span class="hl">before you choose anything.</span></h2>
+    <section id="baseline" aria-labelledby="baseline-title">
+      <div class="section container bl-main">
+        <!-- CSS-only disclosure: this checkbox opens the expense breakdown below -->
+        <input class="sr-only" type="checkbox" id="bl-open" aria-controls="bl-breakdown">
+        <div class="bl-top">
+          <div class="bl-copy">
+            <p class="eyebrow">Know your baseline</p>
+            <h2 class="section-title" id="baseline-title">What your month costs <span class="hl">before you choose anything.</span></h2>
+            <p class="bl-lede">Some bills arrive monthly. Others arrive quarterly or yearly. They all belong in your monthly baseline.</p>
+          </div>
+          <div class="bl-card">
+            <p class="bl-card-title">Sample household baseline</p>
+            <div class="bl-figures">
+              <div><span class="bl-fig">$2,376</span><span class="bl-fig-label">Monthly bills alone</span></div>
+              <div><span class="bl-fig">$3,071</span><span class="bl-fig-label">Full monthly baseline</span></div>
+            </div>
+            <div class="bl-split" role="img" aria-label="Monthly bills are 77.4% of the full baseline; quarterly and yearly bills are 22.6%">
+              <span class="bl-split-monthly" style="width:77.4%">77.4%</span><span class="bl-split-irregular" style="width:22.6%">22.6%</span>
+            </div>
+            <div class="bl-gap">
+              <span class="bl-gap-value">+$695 a month</span>
+              <span class="bl-gap-text">29% more than monthly bills alone.</span>
+            </div>
+            <div class="bl-card-foot">
+              <label class="bl-toggle" for="bl-open">View expense breakdown<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+              <span class="bl-note">Illustrative figures in AUD.</span>
+            </div>
+          </div>
         </div>
-        <p class="lede">Rent, insurance, utilities, rates, subscriptions: the commitments that come round whether or not you think about them. Added up and squared to one monthly figure, they become your <strong>baseline</strong>, the floor every other money decision stands on. Know it, and saving, spending and planning stop being guesswork.</p>
+
+        <div class="bl-breakdown" id="bl-breakdown">
+          <h3 class="bl-bd-title">Where the $3,071 comes from</h3>
+          <div class="bl-bd-grid">
+            <div class="bl-bd-card">
+              <h4 class="bl-bd-head">Paid monthly</h4>
+              <ul class="bl-bd-list">
+                <li><span>Rent</span><span class="bl-bd-amt">$2,150</span></li>
+                <li><span>Phone &amp; internet</span><span class="bl-bd-amt">$140</span></li>
+                <li><span>Subscriptions</span><span class="bl-bd-amt">$86</span></li>
+              </ul>
+              <p class="bl-bd-total"><span>Monthly bills alone</span><span class="bl-bd-amt">$2,376</span></p>
+            </div>
+            <div class="bl-bd-card">
+              <h4 class="bl-bd-head bl-bd-head--irregular">Paid quarterly or yearly</h4>
+              <ul class="bl-bd-list">
+                <li><span>Council rates<small>$480 quarterly</small></span><span class="bl-bd-amt">$160<small>/mo</small></span></li>
+                <li><span>Electricity &amp; gas<small>$420 quarterly</small></span><span class="bl-bd-amt">$140<small>/mo</small></span></li>
+                <li><span>Home &amp; contents<small>$1,620 yearly</small></span><span class="bl-bd-amt">$135<small>/mo</small></span></li>
+                <li><span>Car insurance<small>$1,140 yearly</small></span><span class="bl-bd-amt">$95<small>/mo</small></span></li>
+                <li><span>Water<small>$270 quarterly</small></span><span class="bl-bd-amt">$90<small>/mo</small></span></li>
+                <li><span>Car registration<small>$900 yearly</small></span><span class="bl-bd-amt">$75<small>/mo</small></span></li>
+              </ul>
+              <p class="bl-bd-total"><span>Monthly share</span><span class="bl-bd-amt">+$695</span></p>
+            </div>
+          </div>
+          <p class="bl-bd-foot"><span>Full monthly baseline</span><span class="bl-bd-amt">$3,071</span></p>
+        </div>
       </div>
 
-      <div class="bl-grid">
-        <figure class="bl-card" aria-labelledby="bl-caption">
-          <!-- CSS-only toggle: the radios drive the total, the bars and the finding below -->
-          <input class="sr-only bl-radio" type="radio" name="bl-view" id="bl-monthly">
-          <input class="sr-only bl-radio" type="radio" name="bl-view" id="bl-full" checked>
-          <div class="bl-top">
-            <div>
-              <p class="bl-label" id="bl-caption">Sample household baseline, per month</p>
-              <p class="bl-total"><span class="bl-show-full">$3,071</span><span class="bl-show-monthly">$2,376</span><small>a month</small></p>
-            </div>
-            <div class="bl-seg">
-              <label for="bl-monthly">Monthly bills only</label>
-              <label for="bl-full">Full baseline</label>
-            </div>
-          </div>
-          <ul class="bl-rows">
-            <li class="bl-row"><span class="bl-name">Rent<span class="bl-how">$2,150 monthly</span></span><span class="bl-track"><span class="bl-bar" style="width:100%"></span></span><span class="bl-amt">$2,150</span></li>
-            <li class="bl-row is-irregular"><span class="bl-name">Council rates<span class="bl-how">$480 quarterly</span></span><span class="bl-track"><span class="bl-bar" style="width:7.4%"></span></span><span class="bl-amt">$160</span></li>
-            <li class="bl-row is-irregular"><span class="bl-name">Electricity &amp; gas<span class="bl-how">$420 quarterly</span></span><span class="bl-track"><span class="bl-bar" style="width:6.5%"></span></span><span class="bl-amt">$140</span></li>
-            <li class="bl-row"><span class="bl-name">Phone &amp; internet<span class="bl-how">$140 monthly</span></span><span class="bl-track"><span class="bl-bar" style="width:6.5%"></span></span><span class="bl-amt">$140</span></li>
-            <li class="bl-row is-irregular"><span class="bl-name">Home &amp; contents<span class="bl-how">$1,620 yearly</span></span><span class="bl-track"><span class="bl-bar" style="width:6.3%"></span></span><span class="bl-amt">$135</span></li>
-            <li class="bl-row is-irregular"><span class="bl-name">Car insurance<span class="bl-how">$1,140 yearly</span></span><span class="bl-track"><span class="bl-bar" style="width:4.4%"></span></span><span class="bl-amt">$95</span></li>
-            <li class="bl-row is-irregular"><span class="bl-name">Water<span class="bl-how">$270 quarterly</span></span><span class="bl-track"><span class="bl-bar" style="width:4.2%"></span></span><span class="bl-amt">$90</span></li>
-            <li class="bl-row"><span class="bl-name">Subscriptions<span class="bl-how">$86 monthly</span></span><span class="bl-track"><span class="bl-bar" style="width:4%"></span></span><span class="bl-amt">$86</span></li>
-            <li class="bl-row is-irregular"><span class="bl-name">Car registration<span class="bl-how">$900 yearly</span></span><span class="bl-track"><span class="bl-bar" style="width:3.5%"></span></span><span class="bl-amt">$75</span></li>
-          </ul>
-          <p class="bl-key"><span>Paid every month</span><span class="bl-key-irregular">Paid quarterly or yearly, shown per month</span></p>
-          <p class="bl-finding bl-show-full">Bills that don't arrive monthly add <strong>$695 a month</strong>, 29% on top of the monthly bills alone.</p>
-          <p class="bl-finding bl-show-monthly">Counting only monthly bills, this household would think its floor is <strong>$2,376</strong>. Switch to the full baseline to see what's missing.</p>
-          <p class="bl-note">Sample figures in AUD, for illustration only.</p>
-        </figure>
-
-        <div class="bl-side">
-          <h3 class="bl-side-title">Find yours in three steps</h3>
-          <ul class="bl-steps">
+      <div class="bl-steps-band">
+        <div class="container">
+          <h2 class="bl-steps-title">Find your baseline in three steps.</h2>
+          <ol class="bl-steps">
             <li>
-              <span class="ic sm tint-blue"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
-              <div><h4>List every commitment</h4><p>Not just the monthly direct debits. Include the car rego, insurance renewals, rates and the subscriptions you forgot you signed up for.</p></div>
+              <span class="bl-ic tint-blue"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+              <div><span class="bl-num">01</span><h3>List every commitment</h3><p>Not just the monthly direct debits. Include the car rego, insurance renewals, rates and the subscriptions you forgot you signed up for.</p></div>
             </li>
             <li>
-              <span class="ic sm tint-orange"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
-              <div><h4>Put them on one rhythm</h4><p>Turn quarterly and yearly bills into a monthly share: a $480 quarterly bill is $160 a month. It's the step that's easiest to skip, and the one that matters most.</p></div>
+              <span class="bl-ic tint-orange"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+              <div><span class="bl-num">02</span><h3>Put them on one rhythm</h3><p>Turn quarterly and yearly bills into a monthly share. For example, $480 quarterly = $160 a month.</p></div>
             </li>
             <li>
-              <span class="ic sm tint-purple"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 7h4v4"/></svg></span>
-              <div><h4>Watch it move</h4><p>Prices rise at renewal, new services creep in. A baseline you check every few months stays true; one you set once quietly drifts.</p></div>
+              <span class="bl-ic tint-purple"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 7h4v4"/></svg></span>
+              <div><span class="bl-num">03</span><h3>Watch it move</h3><p>Prices rise at renewal, new services creep in. A baseline you check every few months stays true, so you can make decisions with confidence.</p></div>
             </li>
-          </ul>
-          <div class="bl-app">
-            <h3>How BillCrunch keeps it for you</h3>
-            <ul>
-              <li>Add bills and subscriptions at any cadence, from weekly to yearly.</li>
-              <li>See the months ahead in your forecast, with your average per month.</li>
-              <li>Confirm a payment and BillCrunch spots when the amount has changed, so your forecast moves with it.</li>
-              <li>Get reminded before each due date, and keep a history of what you've paid.</li>
-            </ul>
-          </div>
+          </ol>
         </div>
       </div>
     </section>
